@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0b1220">
+<title>王者全英雄实验室 0.5</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#142238;--panel2:#1b2d45;--line:#344a63;--txt:#eef5ff;--muted:#a8bad0;--gold:#f3c66e;--green:#72d7ac}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}
+header{position:sticky;top:0;z-index:3;background:#0b1220f2;backdrop-filter:blur(12px);padding:15px;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,#ffe2a0,#b27a30);color:#1b2430;display:grid;place-items:center;font-weight:900;font-size:20px}
+h1{font-size:18px;margin:0}.sub{font-size:11px;color:var(--muted);margin-top:3px}.ver{margin-left:auto;border:1px solid #80663a;color:var(--gold);padding:5px 8px;border-radius:20px;font-size:11px}
+nav{display:flex;gap:7px;overflow:auto;margin-top:13px}button{font:inherit;cursor:pointer}nav button,.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);border-radius:10px;padding:10px 12px;white-space:nowrap}nav button.active{border-color:var(--gold);color:var(--gold)}
+main{max-width:900px;margin:auto;padding:14px}.page{display:none}.page.active{display:block}.card{background:linear-gradient(150deg,#17283e,#111d2e);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}
+h2{font-size:16px;margin:0 0 12px}h3{font-size:14px;margin:0 0 8px}.muted{color:var(--muted);font-size:12px;line-height:1.55}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 6px}input,select,textarea{width:100%;background:#0a1525;color:var(--txt);border:1px solid #425a76;border-radius:10px;padding:11px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.row{display:flex;gap:10px;align-items:center}.avatar{width:42px;height:42px;display:grid;place-items:center;background:#29415d;border-radius:12px;font-size:21px}
+.itemgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.item{background:#0e1a2a;border:1px solid var(--line);border-radius:11px;padding:10px;text-align:left;color:var(--txt);white-space:normal}.item b{display:block;font-size:13px}.item small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.slot{min-height:75px;background:#0b1727;border:1px dashed #5a718c;border-radius:10px;padding:8px;color:var(--txt);font-size:12px}.slot.filled{border-style:solid;border-color:#b28a4c;background:#2a261e}.slot small{display:block;color:var(--muted);margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.stat{background:#0b1727;border-radius:10px;padding:10px}.stat strong{display:block;color:var(--gold);font-size:18px}.stat small{color:var(--muted);font-size:11px}
+.btn.primary{background:linear-gradient(120deg,#b88742,#f0ce83);color:#17202b;border:0;font-weight:700}.btn.full{width:100%;margin-top:10px}.btn:active,.item:active{transform:scale(.98);filter:brightness(1.2)}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.pill{background:#263d57;border:1px solid #49627f;border-radius:9px;padding:7px 9px;font-size:12px}
+.notice{background:#30291e;border-left:3px solid var(--gold);padding:9px 10px;border-radius:0 9px 9px 0;color:#f5d99f;font-size:12px;line-height:1.5}
+.status{font-size:12px;padding:9px 10px;border-radius:9px;background:#102d27;color:#9ce5c7;margin-bottom:12px}.status.bad{background:#382124;color:#ffb2b2}
+a{color:#9bcaff}footer{text-align:center;padding:20px;color:var(--muted);font-size:11px}
+@media(min-width:650px){.itemgrid{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="logo">王</div><div><h1>王者全英雄实验室</h1><div class="sub">配装 · 铭文 · 连招 · 方案对比</div></div><span class="ver">0.5 修复版</span></div>
+<nav id="tabs"><button class="active" data-tab="build">配装实验</button><button data-tab="combo">连招记录</button><button data-tab="compare">方案对比</button><button data-tab="atlas">英雄图鉴</button><button data-tab="help">使用说明</button></nav></header>
+<main>
+<div id="runtime" class="status">正在检查交互功能……</div>
+<section class="page active" id="build">
+<div class="card"><h2>选择英雄</h2><div class="row"><div class="avatar">✦</div><div><b id="heroName">米莱狄</b><div class="muted" id="heroRole">法师 / 推进 · 示例档案</div></div></div><label>搜索或输入英雄</label><input id="heroInput" value="米莱狄" placeholder="输入英雄名称"><div class="grid" style="margin-top:8px"><button class="btn heroPick" data-hero="米莱狄" data-role="法师 / 推进">米莱狄</button><button class="btn heroPick" data-hero="镜" data-role="刺客 / 打野">镜</button><button class="btn heroPick" data-hero="孙尚香" data-role="射手 / 发育路">孙尚香</button><button class="btn heroPick" data-hero="貂蝉" data-role="法师 / 中路">貂蝉</button></div></div>
+<div class="card"><h2>六格装备栏</h2><div class="slots" id="slots"></div><label>装备分类</label><select id="filter"><option value="全部">全部</option><option>法术</option><option>物理</option><option>防御</option><option>移动</option><option>功能</option></select><div class="itemgrid" id="items" style="margin-top:9px"></div><p class="muted">点击装备卡加入空位；点击装备栏可移除。当前数值为演示条目，不代表已核验的 S46 正式服数据库。</p></div>
+<div class="card"><h2>铭文预设</h2><div class="grid"><div><label>红色</label><select id="runeR"><option>10梦魇</option><option>10异变</option><option>10祸源</option><option>10宿命</option></select></div><div><label>绿色</label><select id="runeG"><option>10心眼</option><option>10鹰眼</option><option>10虚空</option></select></div><div><label>蓝色</label><select id="runeB"><option>10狩猎</option><option>10调和</option><option>10夺萃</option><option>10隐匿</option></select></div></div></div>
+<div class="card"><h2>已选装备属性汇总</h2><div class="stats"><div class="stat"><strong id="atk">0</strong><small>物攻加成</small></div><div class="stat"><strong id="ap">0</strong><small>法强加成</small></div><div class="stat"><strong id="cd">0%</strong><small>冷却缩减</small></div></div><button class="btn primary full" id="saveBuild">保存方案</button></div>
+</section>
+<section class="page" id="combo"><div class="card"><h2>连招记录器</h2><label>英雄</label><input id="cHero" value="米莱狄"><label>连招名称</label><input id="cName" value="常规消耗 / 推进"><div class="pills"><button class="btn skill" data-skill="一技能">一技能</button><button class="btn skill" data-skill="二技能">二技能</button><button class="btn skill" data-skill="三技能">三技能</button><button class="btn skill" data-skill="普攻">普攻</button><button class="btn skill" data-skill="闪现">闪现</button><button class="btn" id="clearSeq">清空</button></div><div id="sequence" class="pills"></div><label>操作说明</label><textarea id="cNote" rows="3" placeholder="写下适用场景与释放时机"></textarea><button class="btn primary full" id="saveCombo">保存连招</button></div><div class="card"><h2>已保存连招</h2><div id="comboList" class="muted">暂无记录</div></div></section>
+<section class="page" id="compare"><div class="card"><h2>方案 A / B</h2><div class="grid"><div><b>方案 A</b><div id="aBuild" class="muted">暂无</div></div><div><b>方案 B</b><div id="bBuild" class="muted">暂无</div></div></div><button class="btn full" id="export">导出方案 JSON</button><div class="notice" style="margin-top:10px">本页比较装备条目属性，不会生成未经验证的技能伤害或胜率结论。</div></div></section>
+<section class="page" id="atlas"><div class="card"><h2>公开英雄 / 装备图鉴</h2><p class="muted">通过公开资料查看英雄头像、技能描述、装备图标与属性。数据版本需自行对照游戏正式服确认。</p><a href="https://langgpt.github.io/wzry-atlas/" target="_blank" rel="noopener">打开王者公开图鉴 ↗</a></div></section>
+<section class="page" id="help"><div class="card"><h2>如何使用</h2><ol class="muted"><li>选择英雄或输入英雄名称。</li><li>点击装备卡片，将装备放入六格栏。</li><li>选择铭文预设，查看已选装备属性合计。</li><li>点击“保存方案”，最多保留最近两套用于比较。</li><li>到“连招记录”页点击技能，组合并保存操作顺序。</li></ol><div class="notice">如果你是在 ChatGPT 内置文件预览中打开，脚本可能被预览环境限制。请先将文件保存到“文件”App，再通过 Safari 打开；若 Safari 仍不响应，请使用下方“交互自检”。</div><button class="btn primary full" id="selfTest">运行交互自检</button><p id="testResult" class="muted"></p></div></section>
+</main><footer>非官方研究工具 · 本地单文件 · 不读取或控制游戏客户端</footer>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const db=[
+["回响之杖","法术",240,0,0,2100],["博学者之怒","法术",240,0,0,2100],["虚无法杖","法术",240,0,0,2100],["贤者之书","法术",400,0,0,2990],["痛苦面具","法术",120,0,0,2040],["秘法之靴","移动",0,0,0,710],["冷静之靴","移动",0,0,0,710],["抵抗之靴","移动",0,0,0,710],["暗影战斧","物理",0,85,15,2090],["破军","物理",0,180,0,2950],["无尽战刃","物理",0,110,0,2140],["碎星锤","物理",0,80,10,2100],["极寒风暴","防御",0,0,20,2100],["魔女斗篷","防御",0,0,0,2120],["不祥征兆","防御",0,0,0,2180],["辉月","功能",160,0,10,1990],["天衡剑·离","功能",0,0,0,0],["天衡剑·震","功能",0,0,0,0]
+].map(x=>({name:x[0],type:x[1],ap:x[2],atk:x[3],cd:x[4],price:x[5]}));
+let hero="米莱狄",role="法师 / 推进",gear=Array(6).fill(null),builds=[],combos=[],seq=[];
+function safeStore(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){return false}}
+function status(msg,bad){$("runtime").textContent=msg;$("runtime").className=bad?"status bad":"status"}
+function renderGear(){ $("slots").innerHTML="";gear.forEach((g,i)=>{let b=document.createElement("button");b.className="slot"+(g?" filled":"");b.type="button";b.textContent=g?g.name:"装备位 "+(i+1)+" · 点击选择";if(g){let sm=document.createElement("small");sm.textContent="点击移除";b.appendChild(sm)}b.addEventListener("click",()=>{gear[i]=null;renderGear()});$("slots").appendChild(b)});let t=gear.filter(Boolean).reduce((a,x)=>({atk:a.atk+x.atk,ap:a.ap+x.ap,cd:a.cd+x.cd}),{atk:0,ap:0,cd:0});$("atk").textContent="+"+t.atk;$("ap").textContent="+"+t.ap;$("cd").textContent=t.cd+"%"}
+function renderItems(){let f=$("filter").value;$("items").innerHTML="";db.filter(x=>f==="全部"||x.type===f).forEach(x=>{let b=document.createElement("button");b.className="item";b.type="button";let strong=document.createElement("b");strong.textContent=x.name;let small=document.createElement("small");small.textContent=x.type+" · "+(x.price||"价格待核")+" 金";let sm2=document.createElement("small");sm2.textContent="法强 +"+x.ap+" · 物攻 +"+x.atk+" · 冷却 +"+x.cd+"%";b.append(strong,small,sm2);b.addEventListener("click",()=>{let i=gear.findIndex(v=>!v);if(i<0){status("六格已满，请点击装备栏移除一件。",true);return}gear[i]={...x};renderGear();status("已加入："+x.name,false)});$("items").appendChild(b)})}
+function switchTab(tab){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===tab))}
+$("tabs").addEventListener("click",e=>{let b=e.target.closest("button[data-tab]");if(b)switchTab(b.dataset.tab)});
+document.querySelectorAll(".heroPick").forEach(b=>b.addEventListener("click",()=>setHero(b.dataset.hero,b.dataset.role)));
+function setHero(n,r){hero=n;role=r||"自定义英雄档案";$("heroName").textContent=n;$("heroRole").textContent=role;$("heroInput").value=n;$("cHero").value=n;status("已选择英雄："+n,false)}
+$("heroInput").addEventListener("change",e=>setHero(e.target.value.trim()||"未命名英雄","自定义英雄档案 · 数据待补全"));
+$("filter").addEventListener("change",renderItems);
+$("saveBuild").addEventListener("click",()=>{let st=gear.filter(Boolean).reduce((a,x)=>({atk:a.atk+x.atk,ap:a.ap+x.ap,cd:a.cd+x.cd}),{atk:0,ap:0,cd:0});builds.push({hero,items:gear.filter(Boolean).map(x=>x.name),stats:st,runes:[$("runeR").value,$("runeG").value,$("runeB").value]});if(builds.length>2)builds.shift();safeStore("wzryLabBuilds",builds);status("方案保存成功。可在“方案对比”查看。",false)});
+function renderCompare(){function fmt(x){return x?x.hero+"： "+(x.items.join("、")||"未选装备")+"；物攻 +"+x.stats.atk+"，法强 +"+x.stats.ap+"，冷却 +"+x.stats.cd+"%":"暂无方案"}$("aBuild").textContent=fmt(builds[builds.length-2]);$("bBuild").textContent=fmt(builds[builds.length-1])}
+$("tabs").addEventListener("click",e=>{if(e.target.dataset.tab==="compare")renderCompare()});
+document.querySelectorAll(".skill").forEach(b=>b.addEventListener("click",()=>{seq.push(b.dataset.skill);renderSeq()}));
+function renderSeq(){$("sequence").textContent="";seq.forEach((x,i)=>{let s=document.createElement("span");s.className="pill";s.textContent=(i+1)+". "+x;$("sequence").appendChild(s)})}
+$("clearSeq").addEventListener("click",()=>{seq=[];renderSeq()});
+$("saveCombo").addEventListener("click",()=>{if(!seq.length){status("先点击技能按钮，添加连招顺序。",true);return}combos.push({hero:$("cHero").value,name:$("cName").value,seq:[...seq],note:$("cNote").value});$("comboList").innerHTML="";combos.forEach(c=>{let d=document.createElement("div");d.style.cssText="padding:9px 0;border-bottom:1px solid #344a63";let b=document.createElement("b");b.textContent=c.hero+" · "+c.name;let p=document.createElement("p");p.textContent=c.seq.join(" → ");let sm=document.createElement("small");sm.textContent=c.note;d.append(b,p,sm);$("comboList").appendChild(d)});safeStore("wzryLabCombos",combos);status("连招已保存。",false)});
+$("export").addEventListener("click",()=>{let blob=new Blob([JSON.stringify({version:"0.5",builds,combos},null,2)],{type:"application/json"});let u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download="王者实验室方案.json";a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});
+$("selfTest").addEventListener("click",()=>{let passed=0;try{switchTab("build");passed++;$("filter").value="法术";renderItems();passed++;$("filter").value="全部";renderItems();passed++;$("heroInput").value="自检英雄";setHero("自检英雄","交互自检");passed++;setHero("米莱狄","法师 / 推进");$("testResult").textContent="自检通过："+passed+"/4 项核心页面操作正常。"}catch(e){$("testResult").textContent="自检失败："+e.message;status("交互自检失败："+e.message,true)}});
+renderItems();renderGear();setHero("米莱狄","法师 / 推进");status("交互脚本已启动。请点击装备卡片测试。",false);
+})();
+</script>
+</body></html>
